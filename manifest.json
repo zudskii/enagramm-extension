@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "PDF Sentence Navigator",
+  "version": "1.0.0",
+  "description": "Navigate between sentences in a PDF with Tab / Shift+Tab. Runs 100% locally, no data leaves the browser.",
+  "permissions": ["declarativeNetRequest"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "PDF Sentence Navigator (open viewer)"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["viewer.html", "viewer.js", "viewer.css", "lib/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

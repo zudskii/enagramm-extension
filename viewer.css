@@ -1,0 +1,144 @@
+:root {
+  --bg: #525659;
+  --toolbar-bg: #323639;
+  --toolbar-fg: #f1f1f1;
+  --accent: #ffd54a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+#toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 16px;
+  background: var(--toolbar-bg);
+  color: var(--toolbar-fg);
+  font-size: 13px;
+}
+
+#toolbar .brand {
+  font-size: 14px;
+}
+
+#toolbar .hint {
+  opacity: 0.8;
+}
+
+#toolbar kbd {
+  background: #55595c;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+#status {
+  margin-left: auto;
+  opacity: 0.9;
+}
+
+.open-btn {
+  background: #55595c;
+  border-radius: 6px;
+  padding: 5px 10px;
+  cursor: pointer;
+  user-select: none;
+}
+.open-btn:hover {
+  background: #666a6d;
+}
+.open-btn input {
+  display: none;
+}
+
+#viewerContainer {
+  outline: none;
+  padding: 24px 0 80px;
+  overflow: auto;
+}
+
+#empty {
+  color: #e0e0e0;
+  text-align: center;
+  margin-top: 15vh;
+  font-size: 15px;
+}
+#empty code {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+/* One rendered page = canvas (image) + textLayer (selectable text) stacked. */
+.page {
+  position: relative;
+  margin: 0 auto 16px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.page canvas {
+  display: block;
+}
+
+/* ---- PDF.js text-layer styles (from pdfjs-dist web/pdf_viewer.css) ---- */
+.textLayer {
+  position: absolute;
+  text-align: initial;
+  inset: 0;
+  overflow: clip;
+  opacity: 1;
+  line-height: 1;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  caret-color: CanvasText;
+  z-index: 0;
+}
+
+.textLayer :is(span, br) {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+}
+
+.textLayer > :not(.markedContent),
+.textLayer .markedContent span:not(.markedContent) {
+  z-index: 1;
+}
+
+.textLayer span.markedContent {
+  top: 0;
+  height: 0;
+}
+
+/* Active sentence highlight via the CSS Custom Highlight API.
+   No DOM is mutated, so PDF.js text positioning stays intact. */
+::highlight(active-sentence) {
+  background-color: var(--accent);
+  color: #000;
+}
+
+/* Fallback used only when the CSS Custom Highlight API is unavailable. */
+.textLayer span.active-sentence-fallback {
+  background-color: var(--accent);
+  color: transparent;
+  border-radius: 2px;
+}
